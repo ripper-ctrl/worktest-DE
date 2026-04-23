@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aura Market - Find Nearby</title>
+    <meta name="description" content="Discover premium items near you.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Views Container -->
+    <div id="views-container">
+        <!-- Home View -->
+        <div id="view-home" class="app-view active">
+            <!-- Top Header & Search -->
+    <header class="app-header">
+        <div class="header-top">
+            <h1 class="logo">Aura</h1>
+            <button class="icon-btn" aria-label="Notifications">
+                <i class="ph ph-bell"></i>
+                <span class="notification-dot"></span>
+            </button>
+        </div>
+        
+        <div class="search-container">
+            <div class="search-bar">
+                <i class="ph ph-magnifying-glass"></i>
+                <input type="text" id="search-input" placeholder="Search for electronics, furniture..." aria-label="Search items">
+                <button class="filter-btn icon-btn-click" aria-label="Filter search">
+                    <i class="ph ph-faders"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="categories-scroll">
+            <button class="category-pill active">All</button>
+            <button class="category-pill">Gadgets</button>
+            <button class="category-pill">Furniture</button>
+            <button class="category-pill">Vehicles</button>
+            <button class="category-pill">Fashion</button>
+            <button class="category-pill">Sports</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+        <div class="section-header">
+            <h2>Nearby Items</h2>
+            <button class="text-btn">See all</button>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="product-grid">
+            <!-- Skeletons will be injected here by JS initially -->
+        </div>
+    </main>
+    </div> <!-- End Home View -->
+
+    <!-- Explore View -->
+    <div id="view-explore" class="app-view">
+        <header class="app-header">
+            <div class="section-header" style="margin-bottom:0;">
+                <h2>Explore</h2>
+            </div>
+        </header>
+        <div class="empty-state">
+            <i class="ph ph-compass"></i>
+            <h3>Discover New Items</h3>
+            <p>Trending products will appear here.</p>
+        </div>
+    </div>
+
+    <!-- Messages View -->
+    <div id="view-messages" class="app-view">
+        <header class="app-header">
+            <div class="section-header" style="margin-bottom:0;">
+                <h2>Messages</h2>
+            </div>
+        </header>
+        <div class="empty-state">
+            <i class="ph ph-chat-circle-dots"></i>
+            <h3>No Messages Yet</h3>
+            <p>When you contact sellers, chats will appear here.</p>
+        </div>
+    </div>
+
+    <!-- Profile View -->
+    <div id="view-profile" class="app-view">
+        <header class="app-header">
+            <div class="section-header" style="margin-bottom:0;">
+                <h2>Profile</h2>
+            </div>
+        </header>
+        <div class="empty-state">
+            <i class="ph ph-user"></i>
+            <h3>Your Profile</h3>
+            <p>Manage your listings and account settings.</p>
+        </div>
+    </div>
+    </div> <!-- End Views Container -->
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active">
+            <i class="ph ph-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="ph ph-compass"></i>
+            <span>Explore</span>
+        </a>
+        <a href="#" class="nav-item add-btn">
+            <div class="add-icon-wrapper">
+                <i class="ph ph-plus"></i>
+            </div>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="ph ph-chat-circle-dots"></i>
+            <span>Messages</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="ph ph-user"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <!-- Product Details Modal -->
+    <div class="modal-overlay" id="product-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="icon-btn close-modal" aria-label="Close modal">
+                    <i class="ph ph-x"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-body-content">
+                <!-- Content injected via JS -->
+            </div>
+            <div class="modal-footer">
+                <button class="primary-btn" id="buy-now-btn">Buy Now</button>
+                <button class="secondary-btn icon-btn-click" aria-label="Message seller">
+                    <i class="ph ph-chat-circle-dots"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Listing Modal -->
+    <div class="modal-overlay" id="listing-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 style="color:#fff; margin-left:15px; margin-top:5px;">Create New Listing</h3>
+                <button class="icon-btn close-listing" aria-label="Close modal">
+                    <i class="ph ph-x"></i>
+                </button>
+            </div>
+            <div class="modal-body" style="padding-top: 40px;">
+                <form id="new-listing-form">
+                    <div class="form-group">
+                        <div class="image-upload-area">
+                            <i class="ph ph-camera"></i>
+                            <span>Tap to add photos</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="listing-title">Title</label>
+                        <input type="text" id="listing-title" placeholder="What are you selling?" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="listing-price">Price ($)</label>
+                            <input type="number" id="listing-price" placeholder="0.00" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="listing-category">Category</label>
+                            <select id="listing-category" required>
+                                <option value="" disabled selected>Select category</option>
+                                <option value="Gadgets">Gadgets</option>
+                                <option value="Furniture">Furniture</option>
+                                <option value="Vehicles">Vehicles</option>
+                                <option value="Fashion">Fashion</option>
+                                <option value="Sports">Sports</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="listing-desc">Description</label>
+                        <textarea id="listing-desc" rows="3" placeholder="Describe the item, condition, etc."></textarea>
+                    </div>
+                    <button type="submit" class="primary-btn submit-listing-btn" style="width: 100%; margin-top:10px;">Post Listing</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
